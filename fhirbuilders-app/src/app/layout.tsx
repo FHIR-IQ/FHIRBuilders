@@ -28,6 +28,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://fhirbuilders.com"),
   title: {
     default: "Healthcare AI Builders — Ship healthcare AI on real FHIR",
     template: "%s | Healthcare AI Builders",
@@ -55,12 +56,21 @@ export const metadata: Metadata = {
     title: "Healthcare AI Builders — Ship healthcare AI on real FHIR",
     description:
       "A build cohort for healthcare AI on real FHIR data. Twelve weeks, weekly demos, your own agents.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Healthcare AI Builders: ship healthcare AI on real FHIR.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Healthcare AI Builders — Ship healthcare AI on real FHIR",
     description:
       "A build cohort for healthcare AI on real FHIR data. Twelve weeks, weekly demos, your own agents.",
+    images: ["/og-image.png"],
   },
 };
 
