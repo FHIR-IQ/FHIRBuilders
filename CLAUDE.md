@@ -168,8 +168,7 @@ A reusable LLM-curated knowledge graph (inspired by Karpathy's wiki concept). Ar
 - **`app/wiki/[slug]/page.tsx`** — topic detail with MDX body (opt-in via `useMdx: true`), external links, related topics.
 - **`app/wiki/graph/page.tsx`** — force-directed SVG graph (d3-force).
 - **`app/wiki/log/page.tsx`** — chronological change log.
-- **`lib/wiki/signal.ts`** — read helpers for the `WikiSignal` table (populated by the cron job).
-- **`/api/cron/wiki-slack-digest`** — Vercel Cron (daily 14:00 UTC, declared in `vercel.json`). Ingests Slack messages from FHIRBuilders workspace into `WikiSignal`. Requires `Authorization: Bearer <CRON_SECRET>` in production; dev accepts anything.
+- **`lib/wiki/signal.ts`** — read helpers for the `WikiSignal` table (filled through `/api/admin/wiki-signal`; the Slack ingestion crons were removed in December 2026 because the bot token was never set in production).
 - **`/api/admin/wiki-signal`** — manual signal entry for external workspaces where we lack bot access.
 
 ### Problem-Project Linking
@@ -195,8 +194,7 @@ Required (see `.env.example`):
 - `OPENAI_API_KEY` - Optional; enables OpenAI as a BYOK provider in OpenClaw
 - `RESEND_API_KEY` - Transactional email (cohort nudges via `scripts/send-cohort-nudge.ts`)
 - `ADMIN_EMAILS` - Comma-separated list of emails that receive `ADMIN` role on sign-in
-- `CRON_SECRET` - Bearer token Vercel Cron sends to `/api/cron/*` routes
-- `SLACK_BOT_TOKEN` - For cohort Slack scripts and wiki digest cron
+- `SLACK_BOT_TOKEN` - For cohort Slack scripts (exported in the shell, not set in Vercel)
 - `ZULIP_SITE_URL`, `ZULIP_API_KEY`, `ZULIP_EMAIL` - Optional; cross-posting to chat.fhir.org
 
 ## Path Alias
