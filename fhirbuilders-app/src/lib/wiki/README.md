@@ -15,13 +15,11 @@ Inspired by [Karpathy's LLM-wiki concept](https://gist.github.com/karpathy/442a6
 | `src/app/wiki/[slug]/page.tsx` | Topic detail — header, MDX body, external links, related topics. |
 | `src/app/wiki/graph/page.tsx` | Force-directed graph view (d3-force + SVG). |
 | `src/app/wiki/log/page.tsx` | Chronological change log. |
-| `src/app/api/cron/wiki-slack-digest/route.ts` | Daily Slack → WikiSignal ingestion (Vercel Cron). |
 | `src/app/api/admin/wiki-signal/route.ts` | Manual signal entry for sources without bot access. |
-| `vercel.json` (`crons[]`) | Cron schedule (daily 14:00 UTC). |
 
 ## Forking for a new domain
 
-1. **Copy the module.** Drop `src/lib/wiki/`, `src/app/wiki/`, `src/content/wiki/`, and the two API routes into your Next.js 16 / React 19 / Tailwind 4 / shadcn project. Make sure `d3-force`, `@types/d3-force`, and `next-mdx-remote` are in your `package.json`.
+1. **Copy the module.** Drop `src/lib/wiki/`, `src/app/wiki/`, `src/content/wiki/`, and the admin signal route into your Next.js 16 / React 19 / Tailwind 4 / shadcn project. Make sure `d3-force`, `@types/d3-force`, and `next-mdx-remote` are in your `package.json`.
 
 2. **Edit `graph.ts`.** Update `WikiCategory` to your taxonomy, populate `NODES` and `EDGES`. Keep the schema the same — that's the contract every renderer in the module depends on. The `lastReviewed` field is your honesty tracker; the `status` field tells readers whether a topic is `seed` (stub), `draft` (written but unreviewed), or `stable` (reviewed + linked).
 
@@ -29,9 +27,7 @@ Inspired by [Karpathy's LLM-wiki concept](https://gist.github.com/karpathy/442a6
 
 4. **Migrate any topic over ~300 words to MDX.** Set `useMdx: true` on the node and create `src/content/wiki/topics/<slug>.mdx`. The MDX components in `src/app/wiki/[slug]/page.tsx` style the standard tags (h2/h3/p/ul/table/code/pre/blockquote/a) consistently with the rest of the site.
 
-5. **Wire your own community sources.** In `src/app/api/cron/wiki-slack-digest/route.ts`, replace the `TARGETS` array with your Slack channels and the topic slugs to auto-tag. For workspaces you don't have a bot in (other people's communities), use the manual entry endpoint at `/api/admin/wiki-signal`.
-
-6. **Schedule the cron.** `vercel.json` carries the cron config. Vercel Cron requires (for Hobby plan) ≤2 daily crons; bump the schedule if you need more frequent ingestion on Pro+.
+5. **Wire your own community sources.** Enter signals through `/api/admin/wiki-signal`. Automated Slack ingestion was removed; add a scheduled job of your own if you need it.
 
 ## Schema invariants the renderers depend on
 

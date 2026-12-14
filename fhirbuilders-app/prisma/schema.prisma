@@ -667,10 +667,7 @@ enum WaitlistStatus {
 // ============================================
 // Curated digest of recent activity from Slack channels, RSS feeds, and
 // manually-pasted updates that surface on /wiki as a "Live signal" card.
-// Sources we have bot-token access to (FHIRBuilders workspace) are pulled
-// automatically by /api/cron/wiki-slack-digest. External workspaces (CMS
-// Health Tech Ecosystem, Health Tech Nerds) — where we're a member, not an
-// admin — get manually-entered signals via /api/admin/wiki-signal.
+// Signals are entered manually via /api/admin/wiki-signal.
 model WikiSignal {
   id          String   @id @default(cuid())
   // Stable source identifier — e.g. "slack:fhirbuilders:announcements",

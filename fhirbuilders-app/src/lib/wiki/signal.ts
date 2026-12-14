@@ -1,11 +1,9 @@
 // Wiki Live Signal — runtime helpers for the WikiSignal table.
 //
-// Sources we have bot-token access to (FHIRBuilders Slack workspace) are
-// ingested by /api/cron/wiki-slack-digest on a schedule. External workspaces
-// (CMS Health Tech Ecosystem, Health Tech Nerds) — where Eugene is a member,
-// not a workspace admin — get manually-entered signals via
-// /api/admin/wiki-signal. Either path lands rows in the same WikiSignal table
-// rendered by the LiveSignalCard.
+// Signals are entered manually via /api/admin/wiki-signal, for the
+// FHIRBuilders Slack and for workspaces where Eugene is a member, not an admin
+// (CMS Health Tech Ecosystem, Health Tech Nerds). Rows land in the WikiSignal
+// table rendered by the LiveSignalCard.
 
 import { prisma } from "@/lib/prisma";
 
